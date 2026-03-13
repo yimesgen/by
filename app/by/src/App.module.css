@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@layer utilities {
+}
+.currentPageLink {
+	background-color: gainsboro;
+	/* border: 1px black solid; */
+	color: black;
+	/* cursor: pointer; */
+}
+.selectedFilter{
+	@apply bg-gray-100;
+}
+.newRow {
+	/* @apply bg-green-100; */
+}
+@media print {
+	.no-print {
+		display: hidden;
+	}
+}
+.errorMessage {
+	color: red;
+	font-size: 14;
+}

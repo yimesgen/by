@@ -1,0 +1,25 @@
+module.export = {
+	prefix: "adu-",
+	safelist: [
+		'h1',
+		"flex",
+		"flex-row",
+		"flex-col",
+		"p-1",
+		"p-2",
+		"py-1",
+		"px-1",
+		"py-2",
+		"px-2",
+		'text-sm',
+		"a-striped",
+		"a-qty-input",
+		"a-row",
+		"a-vp-row",
+		"a-hp-row",
+		"a-btn",
+		"a-expired",
+		"a-warn",
+		'underline'
+	],
+};

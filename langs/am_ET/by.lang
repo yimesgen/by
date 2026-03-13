@@ -1,0 +1,42 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleBYName'
+ModuleBYName = BY
+# Module description 'ModuleBYDesc'
+ModuleBYDesc = BY description
+
+#
+# Admin page
+#
+BYSetup = BY setup
+Settings = Settings
+BYSetupPage = BY setup page
+NewSection=New section
+BY_MYPARAM1 = My param 1
+BY_MYPARAM1Tooltip = My param 1 tooltip
+BY_MYPARAM2=My param 2
+BY_MYPARAM2Tooltip=My param 2 tooltip
+
+
+#
+# About page
+#
+About = About
+BYAbout = About BY
+BYAboutPage = BY about page
+
+#
+# Sample page
+#
+BYArea = Home BY
+MyPageName = My page name
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description

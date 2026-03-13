@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@layer utilities {
+	
+	.a-title {
+		@apply text-2xl;
+	}
+	.a-batchSelector {
+		display: flex;
+		flex-direction: row;
+		column-gap: 1rem;
+		align-items: center;
+		justify-items: center;
+	}
+	.a-dialog.hidden {
+		display: none;
+	}
+
+	.a-dialog {
+		position: fixed;
+		z-index: 1006;
+		top: 0;
+		left: 0;
+		height: 100vh;
+		width: 100vw;
+		display: flex;
+		flex-direction: column;
+		row-gap: 1rem;
+		align-items: center;
+		justify-content: center;
+		background-color: lightgray;
+	}
+
+	.a-dialogContent {
+		min-width: 50vw;
+		min-height: 75vh;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		row-gap: 0.5rem;
+	}
+	.a-dialogHeader {
+		display: flex;
+		flex-direction: row;
+		padding: 1rem;
+	}
+	.a-dialogHeader.close {
+		justify-self: flex-end;
+	}
+
+	.a-w-full{
+		@apply w-full
+	}
+	.a-striped {
+		@apply w-full text-left;
+	}
+
+	.a-striped > div {
+		@apply flex flex-row items-center;
+	}
+	.a-striped > div:nth-child(odd) {
+		@apply bg-white;
+	}
+	.a-striped > div:nth-child(even) {
+		@apply bg-gray-50;
+	}
+	.a-striped > div:first-child {
+		@apply bg-gray-700  justify-center font-bold text-lg text-white;
+	}
+	.a-striped > div.a-warn {
+		@apply flex flex-row bg-amber-200;
+	}
+	.a-striped > div.a-expired {
+		@apply flex flex-row bg-[#ffa07a3d];
+		@apply border-b-[1px] border-b-white;
+	}
+	.a-striped > div > div {
+		@apply flex-1 p-2;
+	}
+	.a-label {
+		@apply text-lg font-bold border-b-[1px];
+	}
+	.a-sm-label {
+		@apply text-sm font-bold border-b-[1px];
+	}
+	.a-ro-selected-value {
+		@apply text-lg font-bold px-2 mx-2 rounded-sm bg-gray-300;
+	}
+	.a-row {
+		@apply flex flex-1  gap-2;
+	}
+	.a-vp-row {
+		@apply flex flex-1 gap-2 py-2;
+	}
+	.a-error-text {
+		@apply font-bold text-sm text-red-400 italic;
+	}
+	.a-hp-row {
+		@apply flex flex-1 gap-2 px-2;
+	}
+	.a-btn {
+		@apply bg-black text-white shadow-sm rounded-lg p-2 font-bold;
+		&:hover {
+			@apply bg-gray-600;
+		}
+		&:visited {
+			@apply text-white;
+		}
+	}
+	.a-warn-btn {
+		@apply bg-red-300 text-white shadow-sm rounded-lg p-2 font-bold;
+	}
+	.a-qty-input {
+		@apply min-w-[50px];
+	}
+}

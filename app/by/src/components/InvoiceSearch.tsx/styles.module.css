@@ -1,0 +1,10 @@
+@import "tailwindcss";
+.searchResultContainer {
+	@apply relative;
+}
+.searchResults {
+	@apply absolute left-0 top-0 w-full;
+}
+.warnButton{
+	@apply bg-red-200 text-white shadow-sm rounded-lg p-2 font-bold
+}
