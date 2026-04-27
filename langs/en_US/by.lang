@@ -21,6 +21,21 @@ BY_MYPARAM1Tooltip = My param 1 tooltip
 BY_MYPARAM2=My param 2
 BY_MYPARAM2Tooltip=My param 2 tooltip
 
+BY_PARAM_CASH_ACCT=Account to use for tracking cash
+BY_PARAM_CAPITAL_ACCT=Account to use for tracking capital
+BY_PARAM_INVENTORY_ACCT=Account to use for tracking capital
+BY_PARAM_COGS_ACCT=Account to use for tracking cost of goods sold(COGS)
+BY_PARAM_OWNER_GROUP=Name to use for owners group.
+BY_PARAM_USE_PERCENTAGE_FOR_COGS_ESTIMATE=Use portion of sale value as cogs?
+BY_PARAM_USE_PERCENTAGE_FOR_COGS_ESTIMATE_VALUE=Percentage of sale value to use?
+
+BY_PARAM_SUPPLIER_ORDER_VALIDATION_PREFIX=Prefix to use for tx when supplier order is validated
+BY_PARAM_SUPPLIER_ORDER_BILLED_PREFIX=Prefix to use for tx when supplier order is billed. 
+BY_PARAM_SUPPLIER_BILL_PAYED_PREFIX=Prefix to use for tx when supplier order status is bill payed. 
+
+BY_PARAM_SM_RETAIL=Journal entry label prefix to use for stock movement for retail sale transaction.
+BY_PARAM_SM_WHOLESALE=Journal entry label prefix to use for stock movement for whole sale transaction.
+
 
 #
 # About page

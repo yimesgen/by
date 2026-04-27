@@ -108,7 +108,7 @@ class modBY extends DolibarrModules
 			// Set this to 1 if module has its own printing directory (core/modules/printing)
 			'printing' => 0,
 			// Set this to 1 if module has its own theme directory (theme)
-			'theme' => 0,
+			'theme' => 1,
 			// Set this to relative path of css file if module has its own css file
 			'css' => array(
 				//    '/by/css/by.css.php',
@@ -157,13 +157,13 @@ class modBY extends DolibarrModules
 		$this->dirs = array("/by/temp");
 
 		// Config pages. Put here list of php page, stored into by/admin directory, to use to setup module.
-		$this->config_page_url = array("setup.php@by");
+		$this->config_page_url = array("setup_test.php@by");
 
 		// Dependencies
 		// A condition to hide module
 		$this->hidden = getDolGlobalInt('MODULE_BY_DISABLED'); // A condition to disable module;
 		// List of module class names that must be enabled if this module is enabled. Example: array('always'=>array('modModuleToEnable1','modModuleToEnable2'), 'FR'=>array('modModuleToEnableFR')...)
-		$this->depends = array('always' => array('modProduct','modService','modStock','modProductBatch','modExpenseReport','modSociete','modCommande','modFournisseur'));
+		$this->depends = array('always' => array('modProduct', 'modService', 'modStock', 'modProductBatch', 'modExpenseReport', 'modSociete', 'modCommande', 'modFournisseur'));
 		// List of module class names to disable if this one is disabled. Example: array('modModuleToDisable1', ...)
 		$this->requiredby = array();
 		// List of module class names this module is in conflict with. Example: array('modModuleToDisable1', ...)
@@ -353,6 +353,139 @@ class modBY extends DolibarrModules
 			'target' => '',
 			'user' => 2, // 0=Menu for internal users, 1=external users, 2=both
 		);
+		$this->menu[$r++] = array(
+			'fk_menu' => 'fk_mainmenu=products',
+			'type' => 'left',
+			'level' => 1,
+			'titre' => 'Seed Related',
+			'mainmenu' => 'products',
+			'leftmenu' => 'seedrel',
+			'langs' => 'by@by',
+			'position' => 2000 + $r,
+			'enabled' => "isModEnabled('by')",
+			'perms' => '1',
+			'target' => '',
+			'user' => 2,
+		);
+		$this->menu[$r++] = array(
+
+			'fk_menu' => 'fk_mainmenu=products,fk_leftmenu=seedrel',
+			'type' => 'left',
+			'level' => 2,
+			'titre' => 'Distribution',
+			'mainmenu' => 'products',
+			'leftmenu' => 'seeddist',
+			'url' => dolBuildUrl('/by/seed_distribution.php'),
+			'langs' => 'by@by',
+			'position' => 2000 + $r,
+			'enabled' => "isModEnabled('by')",
+			'perms' => '1',
+			'target' => '',
+			'user' => 2,
+		);
+		$this->menu[$r++] = [
+			'fk_menu' => 'fk_mainmenu=products,fk_leftmenu=stock',
+			'leftmenu' => 'massstockmov',
+			'mainmenu' => 'products',
+			'url' => '/by/massstockmove.php?init=1',
+			'level' => 2,
+			'titre' => "Mass Stock Move",
+			'enabled' => 1
+		];
+		$this->menu[$r++] = [
+			'fk_menu' => "fk_mainmenu=products,fk_leftmenu=product",
+			'url' => '/by/expires_in_6_months.php',
+			'leftmenu' => 'expiringinsix',
+			'mainmenu' => 'products',
+			'level' => 2,
+			'titre' => "Expiring in 6 months",
+			'enabled' => 1
+		];
+		/**
+		 * billing related.
+		 */
+		$this->menu[$r++] = [
+			'fk_menu' => 'fk_mainmenu=billing',
+			'url' => '/by/billing_reports.php',
+			'mainmenu' => 'billing',
+			'leftmenu' => 'reports',
+			'level' => 1,
+			'titre' => 'Reports',
+			'enabled' => true
+		];
+		$this->menu[$r++] = [
+			'fk_menu' => 'fk_mainmenu=billing,fk_leftmenu=reports',
+			'titre' => 'Today\'s Sales',
+			'url' => '/by/today_sales.php',
+			'level' => 2,
+			'mainmenu' => 'billing',
+			'leftmenu' => 'todaysales',
+			'enabled' => true
+		];
+		/**
+		 * Stock movement related.
+		 */
+		$this->menu[$r++] = [
+			'fk_menu' => 'fk_mainmenu=products',
+			'titre' => 'Today\'s Stock Mov',
+			// 'url' => '/by/movement_reports.php',
+			'mainmenu' => 'products',
+			'leftmenu' => 'sm_reports',
+			'level' => 1,
+			'enabled' => true,
+			'perms' => '$user->hasRight("stock","mouvement","lire")',
+			'target' => '',
+			'user' => 0
+		];
+		$this->menu[$r++] = [
+			'fk_menu' => 'fk_mainmenu=products,fk_leftmenu=sm_reports',
+			'titre' => 'Issues',
+			'url' => '/product/stock/movement_list.php?sm_type=issue',
+			'mainmenu' => 'products',
+			'leftmenu' => 'issues',
+			'level' => 2,
+			'enabled' => true,
+			'perms' => '$user->hasRight("stock","mouvement","lire")',
+			'target' => '',
+			'user' => 0
+		];
+		$this->menu[$r++] = [
+			'fk_menu' => 'fk_mainmenu=products,fk_leftmenu=sm_reports',
+			'titre' => 'Transfers',
+			'url' => '/product/stock/movement_list.php?sm_type=transfer',
+			'mainmenu' => 'products',
+			'leftmenu' => 'transfers',
+			'level' => 2,
+			'enabled' => true,
+			'perms' => '$user->hasRight("stock","mouvement","lire")',
+			'target' => '',
+			'user' => 0
+		];
+		$this->menu[$r++] = [
+			'fk_menu' => 'fk_mainmenu=products,fk_leftmenu=sm_reports',
+			'titre' => 'Purchases',
+			'url' => '/product/stock/movement_list.php?sm_type=purchase',
+			'mainmenu' => 'products',
+			'leftmenu' => 'purchases',
+			'level' => 2,
+			'enabled' => true,
+			'perms' => '$user->hasRight("stock","mouvement","lire")',
+			'target' => '',
+			'user' => 0
+		];
+		$this->menu[$r++] = [
+			'fk_menu' => 'fk_mainmenu=products,fk_leftmenu=sm_reports',
+			'titre' => 'Sales',
+			'url' => '/product/stock/movement_list.php?sm_type=sale',
+			'mainmenu' => 'products',
+			'leftmenu' => 'sales',
+			'level' => 2,
+			'enabled' => true,
+			'perms' => '$user->hasRight("stock","mouvement","lire")',
+			'target' => '',
+			'user' => 0
+		];
+
 		/* END MODULEBUILDER TOPMENU */
 
 		/* BEGIN MODULEBUILDER LEFTMENU MYOBJECT */
@@ -476,7 +609,7 @@ class modBY extends DolibarrModules
 			'pb.fk_product_stock' => 'rule-createProductStock',
 			// 'batch' => 'rule-createProductStock',
 		];
-		$this->import_updatekeys_array[$r] = array('pb.fk_product_stock' => 'Product Stock','pb.batch' => 'Batch Label');
+		$this->import_updatekeys_array[$r] = array('pb.fk_product_stock' => 'Product Stock', 'pb.batch' => 'Batch Label');
 		$this->import_fields_array[$r] = [
 			'fk_entrepot' => 'Warehouse',
 			'fk_product' => 'Product',
@@ -486,6 +619,8 @@ class modBY extends DolibarrModules
 			'pb.fk_product_stock' => 'Product Stock',
 		];
 		$this->import_run_sql_after_array[$r] = array();
+
+
 		/* BEGIN MODULEBUILDER IMPORT MYOBJECT */
 		/*
 		$langs->load("by@by");

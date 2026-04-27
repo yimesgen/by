@@ -41,7 +41,7 @@ export default function BatchList({
     if (pid)
       fetch(
         API_URL +
-        `/custom/testmodule/massstockmove.php?action=fetchbatches&id_product=${pid}&${props?.byRef ? 'by_ref=true' : ''}`,
+        `/custom/by/massstockmove.php?action=fetchbatches&id_product=${pid}&${props?.byRef ? 'by_ref=true' : ''}`,
         {
           method: "get",
         }

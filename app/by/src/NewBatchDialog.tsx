@@ -47,10 +47,11 @@ export const NewBatchDialog = memo(
       axios
         .post(
           API_URL +
-            `/custom/testmodule/massstockmove.php?action=createbatch&token=${token.current}`,
+            `/custom/by/massstockmove.php?action=createbatch&token=${token.current}`,
           fd
         )
         .then((r) => {
+
           onSuccess(r.data);
           onClose();
         })

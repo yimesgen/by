@@ -61,6 +61,28 @@ $(document).ready(() => {
       root.render(<WarehousePermissionsList />);
     }
   }
+  if (document.getElementsByName("batch_number")?.length) {
+    const wrapper = document.createElement("div");
+    wrapper.id = "batch_number_wrapper";
+    document.getElementsByName("batch_number")?.[0]?.replaceWith(wrapper);
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get("id");
+    const newBatchInput = createRoot(
+      document.getElementById("batch_number_wrapper")!
+    );
+
+    newBatchInput.render(
+      <StrictMode>
+        <BatchList
+          productId={id}
+          name={"batch_number"}
+          tw_selector={"select2-id_entrepot-container"}
+          tw_value={"id_entrepot"}
+          both
+        />
+      </StrictMode>
+    );
+  }
   if ($("#batch_number")?.length) {
     const wrapper = document.createElement("div");
     wrapper.id = "batch_number_wrapper";
@@ -110,10 +132,13 @@ $(document).ready(() => {
       </QueryClientProvider>
     );
   }
-  const notif_bag = document.createElement("div");
-  notif_bag.setAttribute("id", "notif-bag");
-  document.body.prepend(notif_bag);
+  /**
+   * 
+   */
+  // const notif_bag = document.createElement("div");
+  // notif_bag.setAttribute("id", "notif-bag");
+  // document.body.prepend(notif_bag);
 
-  const rootNotifBag = createRoot(notif_bag);
-  rootNotifBag.render(<PaymentPendingAlertBox />);
+  // const rootNotifBag = createRoot(notif_bag);
+  // rootNotifBag.render(<PaymentPendingAlertBox />);
 });

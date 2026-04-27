@@ -78,7 +78,7 @@ export default function SeedDistributionForm() {
             token = token.getAttribute('value')
         }
         if (token) {
-            axios.postForm(DOMAIN + "/custom/testmodule/seed_distribution.php?action=add_line&token=" + token, newCustomer).then(r => {
+            axios.postForm(DOMAIN + "/custom/by/seed_distribution.php?action=add_line&token=" + token, newCustomer).then(r => {
                 setCustomers([r.data.customer, ...customers])
                 setNewCustomer({ name: '', shalagi_number: '', qty: '', kebele: "", seed_type: '', invoice_id: '', batch: '', phone_number: '' })
             }).catch((e) => {
@@ -130,7 +130,7 @@ export default function SeedDistributionForm() {
         }
     }, [newCustomer.seed_type])
     const fetchItems = () => {
-        axios.get(DOMAIN + `/custom/testmodule/seed_distribution.php?action=list&limit=${pagination.limit}&page=${pagination.currentPage}`).then(r => {
+        axios.get(DOMAIN + `/custom/by/seed_distribution.php?action=list&limit=${pagination.limit}&page=${pagination.currentPage}`).then(r => {
             console.log(r.data);
             setCustomers(r.data.items)
             setPagination({ ...pagination, total: r.data.total })
@@ -180,7 +180,7 @@ export default function SeedDistributionForm() {
             setExportErrors({})
         }
 
-        let url = DOMAIN + "/custom/testmodule/export_seed_distribution.php";
+        let url = DOMAIN + "/custom/by/export_seed_distribution.php";
         url += '?range=' + exportOptions.range
         if (exportOptions.range == 'range') {
             if (exportOptions.rangeValue?.start) {
@@ -251,7 +251,7 @@ export default function SeedDistributionForm() {
                                 {exportOptions.range == 'range' && <><button onClick={handleExportTypeSelect('range')}>Select Range</button>
                                     <input type="date" name="start" onChange={handleDateRangeChange('start')} />
                                     <input type="date" name="end" onChange={handleDateRangeChange('end')} /></>}
-                                {/* <a target='_blank' href={DOMAIN + `/custom/testmodule/export_seed_distribution.php&export_type=${exportOptions.range}`}>Export to Excel</a> */}
+                                {/* <a target='_blank' href={DOMAIN + `/custom/by/export_seed_distribution.php&export_type=${exportOptions.range}`}>Export to Excel</a> */}
                             </ButtonGroup>
                             {exportOptions.isExporting && <Button onClick={() => { setExportErrors({});setExportOptions({ ...exportOptions, isExporting: false }) }}>x</Button>}
                             {exportOptions.isExporting && exportOptions?.url && <Link href={exportOptions.url}>Download</Link>}
